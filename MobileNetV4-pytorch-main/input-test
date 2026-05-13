@@ -1,0 +1,23 @@
+import torch
+from mobilenet.mobilenetv4 import MobileNetV4
+
+# 加载模型
+model = MobileNetV4("MobileNetV4ConvSmall")
+
+# 🔥 关键：切换到推理模式（修复报错）
+model.eval()
+
+# 查看参数量
+total_params = sum(p.numel() for p in model.parameters())
+print(f"Number of parameters: {total_params}")
+
+# 测试输出
+print("Check output shape ...")
+x = torch.rand(1, 3, 224, 224)
+
+# 无梯度推理，更快更稳定
+with torch.no_grad():
+    y = model(x)
+
+for i in y:
+    print(i.shape)
